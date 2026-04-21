@@ -1,0 +1,9 @@
+https://kimiafarma.co.id
+https://www.kimiafarma.co.id
+http://sub.kimiafarma.co.id/path/login
+*.kimiafarma.com
+KIMIAFARMA.NET
+test.com
+invalid data
+kimiafarma.co.id:443
+https://portal.kimiafarma-group.com/dashboard

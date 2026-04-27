@@ -1,0 +1,2 @@
+domain,source,ips,dns_status,dns_note,probe_status,final_classification,skipped_reason,attempted_url,final_url,status_code,title,content_type,has_page,error_string
+mail.kimiafarma.app,rapiddns,35.240.146.189,resolved,35.240.146.189(public),probed,tidak_ada_page,,,,0,,,false,"https error: Get ""https://mail.kimiafarma.app"": net/http: TLS handshake timeout | http error: Get ""http://mail.kimiafarma.app"": net/http: timeout awaiting response headers"

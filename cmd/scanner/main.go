@@ -25,18 +25,19 @@ type RawCandidate struct {
 func main() {
 	inputFile := flag.String("input", "data/raw_domains.txt", "path to raw domain input file")
 	keyword := flag.String("keyword", "kimiafarma", "keyword filter for domains")
-	sourceMode := flag.String("source", "crtsh", "input source: file, crtsh, or both")
+	sourceMode := flag.String("source", "rapiddns", "input source: file, rapiddns, or both")
+	rapidDNSPages := flag.Int("rapiddns-pages", 3, "maximum RapidDNS guest pages to fetch")
 	probeSuspicious := flag.Bool("probe-suspicious", false, "probe domains with suspicious DNS results (loopback/private/special-use)")
 	resultsDir := flag.String("results-dir", "results", "directory to store output files")
 	flag.Parse()
 
 	if !validSourceMode(*sourceMode) {
-		log.Fatalf("invalid -source value %q (allowed: file, crtsh, both)", *sourceMode)
+		log.Fatalf("invalid -source value %q (allowed: file, rapiddns, both)", *sourceMode)
 	}
 
 	var rawCandidates []RawCandidate
 	var fileCount int
-	var crtshCount int
+	var rapidDNSCount int
 
 	if *sourceMode == "file" || *sourceMode == "both" {
 		lines, err := input.ReadLines(*inputFile)
@@ -53,17 +54,17 @@ func main() {
 		}
 	}
 
-	if *sourceMode == "crtsh" || *sourceMode == "both" {
-		fetched, err := input.FetchCRTShDomains(*keyword)
+	if *sourceMode == "rapiddns" || *sourceMode == "both" {
+		fetched, err := input.FetchRapidDNSDomains(*keyword, *rapidDNSPages)
 		if err != nil {
-			log.Fatalf("failed fetching crt.sh candidates: %v", err)
+			log.Fatalf("failed fetching RapidDNS candidates: %v", err)
 		}
 
-		crtshCount = len(fetched)
+		rapidDNSCount = len(fetched)
 		for _, item := range fetched {
 			rawCandidates = append(rawCandidates, RawCandidate{
 				Value:  item,
-				Source: "crtsh",
+				Source: "rapiddns",
 			})
 		}
 	}
@@ -102,7 +103,7 @@ func main() {
 	fmt.Println("=== FINAL STAGE: SOURCE COLLECTION ===")
 	fmt.Printf("Source mode                  : %s\n", *sourceMode)
 	fmt.Printf("Loaded from file             : %d\n", fileCount)
-	fmt.Printf("Fetched from crt.sh          : %d\n", crtshCount)
+	fmt.Printf("Fetched from RapidDNS        : %d\n", rapidDNSCount)
 	fmt.Printf("Total raw candidates         : %d\n", len(rawCandidates))
 	fmt.Printf("Invalid domain lines         : %d\n", invalidCount)
 	fmt.Printf("Skipped by keyword           : %d\n", skippedKeywordCount)
@@ -338,7 +339,7 @@ func main() {
 
 func validSourceMode(value string) bool {
 	switch value {
-	case "file", "crtsh", "both":
+	case "file", "rapiddns", "both":
 		return true
 	default:
 		return false

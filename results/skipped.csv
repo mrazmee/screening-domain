@@ -1,0 +1,8 @@
+domain,source,ips,dns_status,dns_note,probe_status,final_classification,skipped_reason,attempted_url,final_url,status_code,title,content_type,has_page,error_string
+kimiafarma.site,rapiddns,,unresolved,lookup kimiafarma.site: no such host,skipped,dns_unresolved,unresolved_dns,,,0,,,false,
+kimiafarma.link,rapiddns,,unresolved,lookup kimiafarma.link: no such host,skipped,dns_unresolved,unresolved_dns,,,0,,,false,
+kimiafarma.info,rapiddns,,unresolved,lookup kimiafarma.info: no such host,skipped,dns_unresolved,unresolved_dns,,,0,,,false,
+kimiafarma.online,rapiddns,,unresolved,lookup kimiafarma.online: no such host,skipped,dns_unresolved,unresolved_dns,,,0,,,false,
+mail.kimiafarma.online,rapiddns,,unresolved,lookup mail.kimiafarma.online: no such host,skipped,dns_unresolved,unresolved_dns,,,0,,,false,
+kimiafarma.company,rapiddns,,unresolved,lookup kimiafarma.company: no such host,skipped,dns_unresolved,unresolved_dns,,,0,,,false,
+kimiafarma.careercenter.id,rapiddns,,unresolved,lookup kimiafarma.careercenter.id: getaddrinfow: This is usually a temporary error during hostname resolution and means that the local server did not receive a response from an authoritative server.,skipped,dns_unresolved,unresolved_dns,,,0,,,false,
